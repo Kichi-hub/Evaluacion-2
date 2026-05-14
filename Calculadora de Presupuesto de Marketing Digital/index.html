@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presupuesto Marketing Digital - PixelLab</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    
+</head>
+<body>
+    <div class="container">
+        <h1>Calculadora de Presupuesto de Marketing Digital</h1>
+        <form id="presupuestoForm">
+            <!-- Datos del cliente -->
+            <div class="campo">
+                <label for="nombreCliente">Nombre del cliente:</label>
+                <input type="text" id="nombreCliente" placeholder="Ej: Juan Perez" required>
+            </div>
+
+            <div class="campo">
+                <label for="presupuestoTotal">Presupuesto mensual total (CLP):</label>
+                <input type="number" id="presupuestoTotal" step="any" min="0.01" placeholder="Ej: 500000" required>
+            </div>
+
+            <!-- Encabezados de la tabla de canales -->
+            <div class="grid-header">
+                <span>Canal</span>
+                <span>% Presupuesto (0-100)</span>
+                <span>CPC promedio (CLP)</span>
+            </div>
+            <!-- Fila 1 - Google Ads -->
+            <div class="fila-canal">
+                <input type="text" class="canal-nombre" value="Google Ads">
+                <input type="number" class="canal-porcentaje" value="35" step="any" min="0" max="100">
+                <input type="number" class="canal-cpc" value="350" step="any" min="0.01">
+            </div>
+            <!-- Fila 2 - Facebook Ads -->
+            <div class="fila-canal">
+                <input type="text" class="canal-nombre" value="Facebook Ads">
+                <input type="number" class="canal-porcentaje" value="20" step="any" min="0" max="100">
+                <input type="number" class="canal-cpc" value="180" step="any" min="0.01">
+            </div>
+            <!-- Fila 3 - Instagram Ads -->
+            <div class="fila-canal">
+                <input type="text" class="canal-nombre" value="Instagram Ads">
+                <input type="number" class="canal-porcentaje" value="20" step="any" min="0" max="100">
+                <input type="number" class="canal-cpc" value="200" step="any" min="0.01">
+            </div>
+            <!-- Fila 4 - TikTok Ads -->
+            <div class="fila-canal">
+                <input type="text" class="canal-nombre" value="TikTok Ads">
+                <input type="number" class="canal-porcentaje" value="15" step="any" min="0" max="100">
+                <input type="number" class="canal-cpc" value="150" step="any" min="0.01">
+            </div>
+            <!-- Fila 5 - Email Marketing -->
+            <div class="fila-canal">
+                <input type="text" class="canal-nombre" value="Email Marketing">
+                <input type="number" class="canal-porcentaje" value="10" step="any" min="0" max="100">
+                <input type="number" class="canal-cpc" value="50" step="any" min="0.01">
+            </div>
+
+            <!-- Botón de cálculo -->
+            <button type="button" id="calcularBtn">Calcular distribución</button>
+
+            <!-- Área de mensajes de error -->
+            <div id="errores" class="errores"></div>
+
+            <!-- Área de resultados -->
+            <div id="resultado" class="resultado oculto">
+                <h3>Resultados de la distribución</h3>
+                <div id="resultadoTabla"></div>
+                <p><strong>Total de clics estimados en el mes:</strong> <span id="totalClics"></span></p>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
