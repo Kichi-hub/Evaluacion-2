@@ -120,7 +120,7 @@ function calcularDistribucion() {
             }
         }
     } else {
-        // Si no hay clics (posible solo si todos los montos son 0, pero suma %=100 y presupuesto>0 => algún monto>0)
+        // Si no hay clics, asignar categoría "Sin clics" a todos
         for (let i = 0; i < canales.length; i++) {
             canales[i].categoria = 'Sin clics';
         }
@@ -151,7 +151,7 @@ function mostrarError(mensaje) {
     resultadoDiv.classList.add('oculto');
 }
 
-// Función para formatear moneda CLP con dos decimales (ej: $1.250.000,00)
+// Función para formatear moneda CLP con dos decimales
 function formatearMonedaCLP(valor) {
     return new Intl.NumberFormat('es-CL', {
         style: 'currency',
